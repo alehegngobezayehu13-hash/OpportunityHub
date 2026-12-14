@@ -62,49 +62,49 @@
                 <p>Explore different opportunities and take the next step toward your future. </p>
             </div>
             <div class="category-grid">
-                <a href="#" class="category-card">
+                <a href="#featured" class="category-card" data-category="scholarship">
                     <div class="category-icon">🎓</div>
                     <h3>Scholarships</h3>
                     <p>Discover funding opportunities for your education.</p>
                 </a>
-                <a href="#" class="category-card">
+                <a href="#featured" class="category-card" data-category="internship">
                     <div class="category-icon">💼</div>
                     <h3>Internships</h3>
                     <p>Gain practical experience and develop your skills.</p>
                 </a>
-                <a href="#" class="category-card">
+                <a href="#featured" class="category-card" data-category="competition">
                     <div class="category-icon">🏆</div>
                     <h3>Competitions</h3>
                     <p>Challenge yourself and showcase your abilities.</p>
                 </a>
-                <a href="#" class="category-card">
+                <a href="#featured" class="category-card"  data-category="course">
                     <div class="category-icon">📚</div>
                     <h3>Online Courses</h3>
                     <p>Learn new skills from anywhere in the world.</p>
                 </a>
-                <a href="#" class="category-card">
+                <a href="#featured" class="category-card" data-category="event">
                     <div class="category-icon">🌍</div>
                     <h3>Events</h3>
                     <p>Connect with people and explore new experiences.</p>
                 </a>
-                <a href="#" class="category-card">
+                <a href="#featured" class="category-card" data-category="job">
                     <div class="category-icon">🚀</div>
                     <h3>Jobs</h3>
                 <p>Explore career opportunities and start your journey.</p>
                 </a>
             </div>
         </section>
-        <section class="featured">
+        <section class="featured" id="featured">
             <div class="featured-heading">
                 <div>
                     <p class="section-label">DISCOVER YOUR NEXT STEP</p>
                     <h2>Featured Opportunities</h2>
                     <p>Explore opportunities worth your attention.</p>
                 </div>
-                <a href="#" class="view-all">View All Opportunities →</a>
+                <a href="#featured" class="view-all" id="view-all">View All Opportunities →</a>
             </div>
             <div class="opportunity-grid">
-                <article class="opportunity-card">
+                <article class="opportunity-card" data-category="scholarship">
                     <div class="opportunity-top">
                     <span class="opportunity-category">Scholarship</span>
                     <span class="status open">Open</span>
@@ -121,7 +121,7 @@
                         <a href="#" class="apply-link">View Details →</a>
                     </div>
                 </article>
-                <article class="opportunity-card">
+                <article class="opportunity-card" data-category="internship">
                     <div class="opportunity-top">
                         <span class="opportunity-category">Internship</span>
                         <span class="status closing">Closing Soon</span>
@@ -138,7 +138,7 @@
                         <a href="#" class="apply-link">View Details →</a>
                     </div>
                 </article>
-                <article class="opportunity-card">
+                <article class="opportunity-card" data-category="course">
                     <div class="opportunity-top">
                         <span class="opportunity-category">Online Course</span>
                         <span class="status open">Open</span>
@@ -156,6 +156,7 @@
                     </div>
                 </article>
             </div>
+            <p id="opportunity-message" class="empty-message" hidden>No opportunities found in this category yet.</p>
         </section>
 
     </main>

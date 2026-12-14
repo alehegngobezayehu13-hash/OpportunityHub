@@ -553,4 +553,18 @@ footer {
 }
 
 
+.opportunity-card.hidden {
+    display: none;
+}
+
+.empty-message {
+    max-width: 1140px;
+    margin: 30px auto 0;
+    text-align: center;
+    color: #64748b;
+    font-size: 15px;
+}
+
+
+
 
