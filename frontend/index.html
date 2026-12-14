@@ -108,10 +108,10 @@
                 <a href="#featured" class="view-all" id="view-all">View All Opportunities →</a>
             </div>
             <div class="opportunity-grid">
-                <article class="opportunity-card" data-category="scholarship">
+                <article class="opportunity-card" data-category="scholarship" data-id="1">
                     <div class="opportunity-top">
-                    <span class="opportunity-category">Scholarship</span>
-                    <span class="status open">Open</span>
+                        <span class="opportunity-category">Scholarship</span>
+                        <span class="status open">Open</span>
                     </div>
                     <h3>International Undergraduate Scholarship</h3>
                     <p class="organization">Global Education Foundation</p>
@@ -122,10 +122,10 @@
                     </div>
                     <div class="opportunity-footer">
                         <span>Deadline: March 30, 2027</span>
-                        <a href="#" class="apply-link">View Details →</a>
+                        <button class="apply-link details-button" type="button">View Details →</button>
                     </div>
                 </article>
-                <article class="opportunity-card" data-category="internship">
+                <article class="opportunity-card" data-category="internship" data-id="2">
                     <div class="opportunity-top">
                         <span class="opportunity-category">Internship</span>
                         <span class="status closing">Closing Soon</span>
@@ -139,29 +139,34 @@
                     </div>
                     <div class="opportunity-footer">
                         <span>Deadline: December 20, 2026</span>
-                        <a href="#" class="apply-link">View Details →</a>
+                        <button class="apply-link details-button" type="button"> View Details →</button>
                     </div>
                 </article>
-                <article class="opportunity-card" data-category="course">
-                    <div class="opportunity-top">
-                        <span class="opportunity-category">Online Course</span>
-                        <span class="status open">Open</span>
-                    </div>
-                    <h3>Introduction to Artificial Intelligence</h3>
-                    <p class="organization">Digital Learning Academy</p>
-                    <p class="opportunity-description">Learn the fundamentals of artificial intelligence through an online learning program.</p>
-                    <div class="opportunity-details">
-                        <span>🌍 Online</span>
-                        <span>🎓 All Students</span>
-                    </div>
-                    <div class="opportunity-footer">
-                        <span>No Deadline</span>
-                        <a href="#" class="apply-link">View Details →</a>
-                    </div>
-                </article>
+            <article class="opportunity-card" data-category="course" data-id="3">
+                <div class="opportunity-top">
+                    <span class="opportunity-category">Online Course</span>
+                    <span class="status open">Open</span>
+                </div>
+                <h3>Introduction to Artificial Intelligence</h3>
+                <p class="organization">Digital Learning Academy</p>
+                <p class="opportunity-description">Learn the fundamentals of artificial intelligence through an online learning program.</p>
+                <div class="opportunity-details">
+                    <span>🌍 Online</span>
+                    <span>🎓 All Students</span>
+                </div>
+                <div class="opportunity-footer">
+                    <span>No Deadline</span>
+                    <button class="apply-link details-button" type="button">View Details → </button>
+                </div>
+            </article>
             </div>
+
             <p id="opportunity-message" class="empty-message" hidden>No opportunities found in this category yet.</p>
         </section>
+    <section id="opportunity-details" class="opportunity-details-page" hidden>
+        <button id="back-to-opportunities" type="button">← Back to Opportunities</button>
+        <div id="details-content"></div>
+    </section>
 
     </main>
 
