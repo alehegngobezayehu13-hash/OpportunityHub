@@ -7,6 +7,10 @@ from backend.app.models.student import Student
 from backend.app.schemas.student import StudentCreate, StudentResponse
 from backend.app.security.password import hash_password
 
+from backend.app.schemas.student import StudentLogin, TokenResponse
+from backend.app.security.password import verify_password
+from backend.app.core.security import create_access_token
+
 
 router = APIRouter(
     prefix="/students",
@@ -44,3 +48,37 @@ def register_student(
     db.refresh(new_student)
 
     return new_student
+
+@router.post("/login", response_model=TokenResponse)
+def login_student(
+    login_data: StudentLogin,
+    db: Session = Depends(get_db)
+):
+    student = db.scalar(
+        select(Student).where(Student.email == login_data.email)
+    )
+
+    if not student or not verify_password(
+        login_data.password,
+        student.hashed_password
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Incorrect email or password.",
+            headers={"WWW-Authenticate": "Bearer"}
+        )
+
+    if not student.is_active:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="This account is inactive."
+        )
+
+    access_token = create_access_token(
+        data={"sub": str(student.id)}
+    )
+
+    return {
+        "access_token": access_token,
+        "token_type": "bearer"
+    }
