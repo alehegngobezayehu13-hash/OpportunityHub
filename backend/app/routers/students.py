@@ -11,6 +11,8 @@ from backend.app.schemas.student import StudentLogin, TokenResponse
 from backend.app.security.password import verify_password
 from backend.app.core.security import create_access_token
 
+from backend.app.core.dependencies import get_current_student
+
 
 router = APIRouter(
     prefix="/students",
@@ -82,3 +84,9 @@ def login_student(
         "access_token": access_token,
         "token_type": "bearer"
     }
+
+@router.get("/me", response_model=StudentResponse)
+def get_my_profile(
+    current_student: Student = Depends(get_current_student)
+):
+    return current_student
