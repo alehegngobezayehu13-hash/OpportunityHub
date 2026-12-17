@@ -1,5 +1,8 @@
 from fastapi import FastAPI
 
+from backend.app.routers.health import router as health_router
+
+
 app = FastAPI(
     title="OpportunityHub API",
     description="Backend API for the OpportunityHub platform.",
@@ -14,8 +17,4 @@ async def root():
     }
 
 
-@app.get("/health")
-async def health_check():
-    return {
-        "status": "healthy"
-    }
+app.include_router(health_router)
